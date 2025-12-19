@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block title %}Job Recommendations - AI Career Pathfinder{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex align-items-center mb-4">
+                <i class="fas fa-briefcase fa-3x text-success me-3"></i>
+                <div>
+                    <h1 class="display-6 fw-bold mb-0">AI Job Recommendations</h1>
+                    <p class="lead text-muted">Personalized job matches based on your skills</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Skills Summary -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 bg-light">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="fas fa-user-check text-primary me-2"></i>Your Skills Profile
+                    </h5>
+                    {% if user_skills %}
+                        <div class="d-flex flex-wrap gap-2">
+                            {% for skill in user_skills %}
+                                <span class="badge bg-primary rounded-pill px-3 py-2">{{ skill }}</span>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="text-muted mb-0">
+                            No skills added yet. <a href="{{ url_for('profile') }}" class="text-decoration-none">Update your profile</a> to get personalized recommendations.
+                        </p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Job Recommendations -->
+    {% if recommendations %}
+        <div class="row g-4">
+            {% for job in recommendations %}
+                <div class="col-lg-6">
+                    <div class="card h-100 border-0 shadow-sm job-card">
+                        <div class="card-header bg-white border-bottom">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h5 class="card-title mb-1 fw-bold">{{ job.title }}</h5>
+                                    <p class="text-muted mb-0">
+                                        <i class="fas fa-building me-1"></i>{{ job.company }}
+                                        <span class="mx-2">•</span>
+                                        <i class="fas fa-map-marker-alt me-1"></i>{{ job.location }}
+                                    </p>
+                                </div>
+                                <div class="text-end">
+                                    <span class="badge bg-success rounded-pill">{{ job.match_score }}% Match</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <h6 class="fw-semibold text-primary">Required Skills:</h6>
+                                <div class="d-flex flex-wrap gap-1">
+                                    {% for skill in job.skills %}
+                                        {% if skill in job.matching_skills %}
+                                            <span class="badge bg-success rounded-pill">{{ skill }}</span>
+                                        {% else %}
+                                            <span class="badge bg-secondary rounded-pill">{{ skill }}</span>
+                                        {% endif %}
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            
+                            <div class="row text-center">
+                                <div class="col-6">
+                                    <small class="text-muted d-block">Experience Level</small>
+                                    <span class="fw-semibold">{{ job.experience }}</span>
+                                </div>
+                                <div class="col-6">
+                                    <small class="text-muted d-block">Salary Range</small>
+                                    <span class="fw-semibold text-success">{{ job.salary }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-top">
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-primary flex-fill">
+                                    <i class="fas fa-external-link-alt me-1"></i>Apply Now
+                                </button>
+                                <button class="btn btn-outline-secondary">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="row">
+            <div class="col-12">
+                <div class="text-center py-5">
+                    <i class="fas fa-search fa-4x text-muted mb-3"></i>
+                    <h3 class="text-muted">No Job Recommendations Available</h3>
+                    <p class="text-muted mb-4">Add skills to your profile to get personalized job recommendations.</p>
+                    <a href="{{ url_for('profile') }}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-user-cog me-2"></i>Update Profile
+                    </a>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+
+    <!-- Back to Dashboard -->
+    <div class="row mt-4">
+        <div class="col-12 text-center">
+            <a href="{{ url_for('home') }}" class="btn btn-outline-secondary btn-lg">
+                <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+.job-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.job-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15) !important;
+}
+
+.badge {
+    font-size: 0.75em;
+}
+</style>
+{% endblock %}

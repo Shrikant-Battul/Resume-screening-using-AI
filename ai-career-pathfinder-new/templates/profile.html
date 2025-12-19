@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - AI Career Pathfinder{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex align-items-center mb-4">
+                <i class="fas fa-user-cog fa-3x text-primary me-3"></i>
+                <div>
+                    <h1 class="display-6 fw-bold mb-0">Profile Management</h1>
+                    <p class="lead text-muted">Build your professional skill profile</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <form method="POST">
+        <div class="row g-4">
+            <!-- IT Skills Section -->
+            <div class="col-lg-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="mb-0">
+                            <i class="fas fa-code me-2"></i>IT Skills
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted mb-3">Select your technical skills and set proficiency levels</p>
+                        <div class="row g-2">
+                            {% for skill in it_skills %}
+                            <div class="col-12">
+                                <div class="form-check skill-item p-3 border rounded">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <input class="form-check-input" type="checkbox" 
+                                                   name="it_skills" value="{{ skill }}" id="it_{{ skill }}"
+                                                   {% for user_skill in user_skills %}
+                                                       {% if user_skill[0] == skill and user_skill[1] == 'IT' %}checked{% endif %}
+                                                   {% endfor %}>
+                                            <label class="form-check-label fw-semibold" for="it_{{ skill }}">
+                                                {{ skill }}
+                                            </label>
+                                        </div>
+                                        <select class="form-select form-select-sm" style="width: auto;" 
+                                                name="proficiency_{{ skill }}">
+                                            <option value="Beginner" 
+                                                {% for user_skill in user_skills %}
+                                                    {% if user_skill[0] == skill and user_skill[2] == 'Beginner' %}selected{% endif %}
+                                                {% endfor %}>Beginner</option>
+                                            <option value="Intermediate"
+                                                {% for user_skill in user_skills %}
+                                                    {% if user_skill[0] == skill and user_skill[2] == 'Intermediate' %}selected{% endif %}
+                                                {% endfor %}>Intermediate</option>
+                                            <option value="Advanced"
+                                                {% for user_skill in user_skills %}
+                                                    {% if user_skill[0] == skill and user_skill[2] == 'Advanced' %}selected{% endif %}
+                                                {% endfor %}>Advanced</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Non-IT Skills Section -->
+            <div class="col-lg-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-header bg-success text-white">
+                        <h4 class="mb-0">
+                            <i class="fas fa-users me-2"></i>Non-IT Skills
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted mb-3">Select your soft skills and business competencies</p>
+                        <div class="row g-2">
+                            {% for skill in non_it_skills %}
+                            <div class="col-12">
+                                <div class="form-check skill-item p-3 border rounded">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <input class="form-check-input" type="checkbox" 
+                                                   name="non_it_skills" value="{{ skill }}" id="non_it_{{ skill }}"
+                                                   {% for user_skill in user_skills %}
+                                                       {% if user_skill[0] == skill and user_skill[1] == 'Non-IT' %}checked{% endif %}
+                                                   {% endfor %}>
+                                            <label class="form-check-label fw-semibold" for="non_it_{{ skill }}">
+                                                {{ skill }}
+                                            </label>
+                                        </div>
+                                        <select class="form-select form-select-sm" style="width: auto;" 
+                                                name="proficiency_{{ skill }}">
+                                            <option value="Beginner"
+                                                {% for user_skill in user_skills %}
+                                                    {% if user_skill[0] == skill and user_skill[2] == 'Beginner' %}selected{% endif %}
+                                                {% endfor %}>Beginner</option>
+                                            <option value="Intermediate"
+                                                {% for user_skill in user_skills %}
+                                                    {% if user_skill[0] == skill and user_skill[2] == 'Intermediate' %}selected{% endif %}
+                                                {% endfor %}>Intermediate</option>
+                                            <option value="Advanced"
+                                                {% for user_skill in user_skills %}
+                                                    {% if user_skill[0] == skill and user_skill[2] == 'Advanced' %}selected{% endif %}
+                                                {% endfor %}>Advanced</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Save Button -->
+        <div class="row mt-4">
+            <div class="col-12 text-center">
+                <button type="submit" class="btn btn-primary btn-lg px-5">
+                    <i class="fas fa-save me-2"></i>Save Changes
+                </button>
+                <a href="{{ url_for('home') }}" class="btn btn-outline-secondary btn-lg px-5 ms-3">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </form>
+</div>
+
+<style>
+.skill-item {
+    transition: all 0.3s ease;
+}
+
+.skill-item:hover {
+    background-color: #f8f9fa;
+    border-color: #007bff !important;
+}
+
+.form-check-input:checked ~ .form-check-label {
+    color: #007bff;
+    font-weight: 600;
+}
+</style>
+
+{% block scripts %}
+<script>
+// Auto-enable proficiency selector when skill is checked
+document.addEventListener('DOMContentLoaded', function() {
+    const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+    
+    checkboxes.forEach(function(checkbox) {
+        const skillItem = checkbox.closest('.skill-item');
+        const proficiencySelect = skillItem.querySelector('select');
+        
+        // Initial state
+        proficiencySelect.disabled = !checkbox.checked;
+        
+        checkbox.addEventListener('change', function() {
+            proficiencySelect.disabled = !this.checked;
+            if (!this.checked) {
+                proficiencySelect.value = 'Beginner';
+            }
+        });
+    });
+});
+</script>
+{% endblock %}
+{% endblock %}

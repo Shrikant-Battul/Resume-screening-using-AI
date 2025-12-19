@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - AI Career Pathfinder{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Welcome Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="bg-gradient-primary text-white rounded-4 p-4">
+                <h1 class="display-6 fw-bold mb-2">Welcome back, {{ username }}!</h1>
+                <p class="lead mb-0">Ready to take the next step in your career journey?</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Action Cards -->
+    <div class="row g-4 mb-5">
+        <div class="col-lg-4">
+            <div class="card h-100 border-0 shadow-lg hover-card">
+                <div class="card-body p-4 text-center">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-user-cog fa-4x text-primary"></i>
+                    </div>
+                    <h4 class="card-title fw-bold mb-3">Profile Management</h4>
+                    <p class="card-text text-muted mb-4">Build and manage your professional profile. Add your skills, set proficiency levels, and keep your information up to date.</p>
+                    <a href="{{ url_for('profile') }}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-edit me-2"></i>Manage Profile
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card h-100 border-0 shadow-lg hover-card">
+                <div class="card-body p-4 text-center">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-briefcase fa-4x text-success"></i>
+                    </div>
+                    <h4 class="card-title fw-bold mb-3">AI Job Recommendations</h4>
+                    <p class="card-text text-muted mb-4">Get personalized job recommendations based on your skills and preferences using our advanced AI algorithms.</p>
+                    <a href="{{ url_for('job_recommendations') }}" class="btn btn-success btn-lg">
+                        <i class="fas fa-search me-2"></i>Find Jobs
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card h-100 border-0 shadow-lg hover-card">
+                <div class="card-body p-4 text-center">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-file-alt fa-4x text-warning"></i>
+                    </div>
+                    <h4 class="card-title fw-bold mb-3">Analyze Resume</h4>
+                    <p class="card-text text-muted mb-4">Upload your resume for AI-powered analysis. Get insights on improvements and targeted job recommendations.</p>
+                    <a href="{{ url_for('analyze_resume') }}" class="btn btn-warning btn-lg">
+                        <i class="fas fa-upload me-2"></i>Analyze Resume
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card border-0 bg-light">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="fas fa-chart-line text-primary me-2"></i>Your Progress
+                    </h5>
+                    <p class="card-text">Track your career development journey and see how your profile evolves over time.</p>
+                    <small class="text-muted">Last updated: Today</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card border-0 bg-light">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="fas fa-lightbulb text-warning me-2"></i>Quick Tip
+                    </h5>
+                    <p class="card-text">Keep your profile updated with new skills and experiences to get better job recommendations!</p>
+                    <small class="text-muted">AI Career Advisor</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.hover-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15) !important;
+}
+
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+}
+</style>
+{% endblock %}
